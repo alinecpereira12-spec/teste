@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  video-analysis-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - ENVIRONMENT=production
+      - AWS_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY}
+      - BUCKET_VIDEOS=rotatoria-videos-bucket
+      - BUCKET_PROCESSED=rotatoria-processed-videos-bucket
+      - BUCKET_REPORTS=rotatoria-reports
+    volumes:
+      - ./app/ai_models:/app/app/ai_models:ro
+      - video_temp:/app/app/temp
+      - video_processed:/app/app/Processed
+      - video_reports:/app/app/Reports
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: '4.0'
+          memory: 8G
+        reservations:
+          cpus: '2.0'
+          memory: 4G
+
+volumes:
+  video_temp:
+  video_processed:
+  video_reports:
